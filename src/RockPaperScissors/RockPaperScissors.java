@@ -30,6 +30,7 @@ public class RockPaperScissors {
 
     static int play(List<String> options, String move) {
         String computer = options.get(RANDOM.nextInt(options.size()));
+        // The next half of the circle beats the player.
         int distance = Math.floorMod(options.indexOf(computer) - options.indexOf(move), options.size());
         if (distance == 0) {
             System.out.println("There is a draw (" + move + ")");
@@ -51,6 +52,18 @@ public class RockPaperScissors {
         System.out.println("Hello, " + name);
         RatingSource ratings = new FileRatingSource();
         int score = ratings.load(name);
+        if (!input.hasNextLine()) return;
+        String line = input.nextLine().trim();
+        List<String> options = CLASSIC;
+        if (!line.isEmpty()) {
+            options = Arrays.asList(line.split("\\s*,\\s*", -1));
+            if (options.size() % 2 == 0 || options.contains("")
+                    || new HashSet<>(options).size() != options.size()) {
+                System.out.println("Invalid input");
+                return;
+            }
+        }
+        System.out.println("Okay, let's start");
         while (input.hasNextLine()) {
             String move = input.nextLine().trim();
             if (move.equals("!exit")) {
@@ -58,8 +71,8 @@ public class RockPaperScissors {
                 break;
             } else if (move.equals("!rating")) {
                 System.out.println("Your rating: " + score);
-            } else if (CLASSIC.contains(move)) {
-                score += play(CLASSIC, move);
+            } else if (options.contains(move)) {
+                score += play(options, move);
             } else {
                 System.out.println("Invalid input");
             }
