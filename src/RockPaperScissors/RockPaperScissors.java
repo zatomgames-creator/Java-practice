@@ -23,6 +23,16 @@ public class RockPaperScissors {
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        play(CLASSIC, input.nextLine());
+        while (input.hasNextLine()) {
+            String move = input.nextLine().trim();
+            if (move.equals("!exit")) {
+                System.out.println("Bye!");
+                break;
+            } else if (CLASSIC.contains(move)) {
+                play(CLASSIC, move);
+            } else {
+                System.out.println("Invalid input");
+            }
+        }
     }
 }
